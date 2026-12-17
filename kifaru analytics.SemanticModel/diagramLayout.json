@@ -13,8 +13,8 @@
             "x": 50,
             "y": 467.62711726350511
           },
-          "nodeIndex": "Customers",
-          "nodeLineageTag": "5514929a-7cd5-49e8-abd7-efdbf799b62c",
+          "nodeIndex": "Customers (2)",
+          "nodeLineageTag": "7fc26e51-c571-43e8-a708-f4f606df14b4",
           "size": {
             "height": 224,
             "width": 234
@@ -26,8 +26,8 @@
             "x": 857.30556671541024,
             "y": 365.03948827434618
           },
-          "nodeIndex": "DATA_DICTIONARY",
-          "nodeLineageTag": "806de4ea-9d86-4cd8-981e-a3665650165d",
+          "nodeIndex": "DATA_DICTIONARY (2)",
+          "nodeLineageTag": "d899597a-e2c7-4f33-8ba3-b3b1e4a80cbb",
           "size": {
             "height": 176,
             "width": 234
@@ -39,8 +39,8 @@
             "x": 337.01905466626749,
             "y": 225.12952265478458
           },
-          "nodeIndex": "FactSales",
-          "nodeLineageTag": "324b5fde-b11b-4b08-ab34-a5995847b553",
+          "nodeIndex": "FactSales (2)",
+          "nodeLineageTag": "4bd1bc9b-2576-46a6-8d87-8931b0586a87",
           "size": {
             "height": 300,
             "width": 234
@@ -52,8 +52,8 @@
             "x": 336.28572292566645,
             "y": 608.07897654869248
           },
-          "nodeIndex": "Orders",
-          "nodeLineageTag": "e198ae98-e36b-437e-ab55-a0b7c05014f0",
+          "nodeIndex": "Orders (2)",
+          "nodeLineageTag": "82e6bf52-b96e-4013-9682-b28e2f101be6",
           "size": {
             "height": 248,
             "width": 234
@@ -65,8 +65,8 @@
             "x": 1141.3055667154104,
             "y": 377.03948827434618
           },
-          "nodeIndex": "PRACTICE_TASKS",
-          "nodeLineageTag": "ab7ecbab-8108-41c6-ba1c-746d1c28ab6c",
+          "nodeIndex": "PRACTICE_TASKS (2)",
+          "nodeLineageTag": "4dcf693e-2512-4b8e-adf2-25d766e1dde2",
           "size": {
             "height": 152,
             "width": 234
@@ -78,8 +78,8 @@
             "x": 623.30556671541024,
             "y": 341.13851768969948
           },
-          "nodeIndex": "Products",
-          "nodeLineageTag": "cacd20fc-d638-4778-b2ec-feb5771e3e35",
+          "nodeIndex": "Products (2)",
+          "nodeLineageTag": "23259059-381c-4bd9-8df6-53a1c8d1eb3a",
           "size": {
             "height": 248,
             "width": 234
@@ -91,8 +91,8 @@
             "x": 182.76155979256231,
             "y": -50
           },
-          "nodeIndex": "Returns",
-          "nodeLineageTag": "bc4bc119-a86e-492b-a229-27db26ed1a6d",
+          "nodeIndex": "Returns (2)",
+          "nodeLineageTag": "b22c97c8-3ffa-438a-87cb-549f276207ca",
           "size": {
             "height": 224,
             "width": 234
@@ -104,8 +104,8 @@
             "x": 1425.3055667154104,
             "y": 389.03948827434618
           },
-          "nodeIndex": "START_HERE",
-          "nodeLineageTag": "15de5620-38f7-4b45-8401-1def7bfeae10",
+          "nodeIndex": "START_HERE (2)",
+          "nodeLineageTag": "c72f3627-a18d-4408-8bf2-d6f6028601b1",
           "size": {
             "height": 128,
             "width": 234
@@ -117,8 +117,8 @@
             "x": 1709.3055667154104,
             "y": 353.03948827434618
           },
-          "nodeIndex": "Stores",
-          "nodeLineageTag": "fad16ea4-f03d-457b-a2c7-c72eb808f58c",
+          "nodeIndex": "Stores (2)",
+          "nodeLineageTag": "49a9fd04-236f-471d-aed3-7f147676e79f",
           "size": {
             "height": 200,
             "width": 234
@@ -130,8 +130,8 @@
             "x": 1993.3055667154104,
             "y": 377.03948827434618
           },
-          "nodeIndex": "Targets",
-          "nodeLineageTag": "38088927-ec51-420a-8b07-71e0ef61fdc5",
+          "nodeIndex": "Targets (2)",
+          "nodeLineageTag": "bfbf7d02-c61a-487c-9eef-98553f588481",
           "size": {
             "height": 152,
             "width": 234

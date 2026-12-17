@@ -1,9 +1,9 @@
-table START_HERE
-	lineageTag: 15de5620-38f7-4b45-8401-1def7bfeae10
+table 'START_HERE (2)'
+	lineageTag: c72f3627-a18d-4408-8bf2-d6f6028601b1
 
 	column Column1
 		dataType: string
-		lineageTag: 17448680-01b7-419a-bb21-fa0b20c94ae8
+		lineageTag: d7e9960b-9db0-4393-83f5-32aea8aecaf7
 		summarizeBy: none
 		sourceColumn: Column1
 
@@ -11,14 +11,15 @@ table START_HERE
 
 	column Column2
 		dataType: string
-		lineageTag: 5bb49092-a855-4bed-9807-a3a8e12e0eef
+		lineageTag: 0b88f7f2-ac22-4686-894e-a3aba4538c9b
 		summarizeBy: none
 		sourceColumn: Column2
 
 		annotation SummarizationSetBy = Automatic
 
-	partition START_HERE = m
+	partition 'START_HERE (2)' = m
 		mode: import
+		queryGroup: 01_stage
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
@@ -26,6 +27,4 @@ table START_HERE
 				    #"Changed Type" = Table.TransformColumnTypes(START_HERE_Sheet,{{"Column1", type text}, {"Column2", type text}})
 				in
 				    #"Changed Type"
-
-	annotation PBI_ResultType = Table
 

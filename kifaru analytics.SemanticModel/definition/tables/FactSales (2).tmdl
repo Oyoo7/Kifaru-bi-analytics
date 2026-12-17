@@ -1,9 +1,9 @@
-table FactSales
-	lineageTag: 324b5fde-b11b-4b08-ab34-a5995847b553
+table 'FactSales (2)'
+	lineageTag: 4bd1bc9b-2576-46a6-8d87-8931b0586a87
 
 	column OrderLineID
 		dataType: string
-		lineageTag: 587dd9eb-9294-4027-8663-7c0e387e1c7e
+		lineageTag: e0e65612-a7f6-4a59-98a2-125f6b11f97c
 		summarizeBy: none
 		sourceColumn: OrderLineID
 
@@ -11,7 +11,7 @@ table FactSales
 
 	column OrderID
 		dataType: string
-		lineageTag: 6b9b9834-7c60-4268-a1b0-66df78a297d4
+		lineageTag: c6650861-a20d-4863-b03e-59f01f29e78b
 		summarizeBy: none
 		sourceColumn: OrderID
 
@@ -20,7 +20,7 @@ table FactSales
 	column OrderDate
 		dataType: int64
 		formatString: 0
-		lineageTag: d0477bf3-6cd3-42df-8700-e36949aec42f
+		lineageTag: 984416b6-d066-44c8-877d-a9e27a5db3a8
 		summarizeBy: sum
 		sourceColumn: OrderDate
 
@@ -28,7 +28,7 @@ table FactSales
 
 	column CustomerID
 		dataType: string
-		lineageTag: ca1c8ea9-4072-45d3-9e15-671f6a5d8f3b
+		lineageTag: f0798125-725e-4b57-81b1-7bf9e359d255
 		summarizeBy: none
 		sourceColumn: CustomerID
 
@@ -36,7 +36,7 @@ table FactSales
 
 	column ProductID
 		dataType: string
-		lineageTag: 0028fac5-cb0d-4ca3-af75-dc3ad203f3a5
+		lineageTag: b25b3851-9cca-4e72-ae6e-d643dd13a96e
 		summarizeBy: none
 		sourceColumn: ProductID
 
@@ -44,7 +44,7 @@ table FactSales
 
 	column StoreID
 		dataType: string
-		lineageTag: 07c97500-f4a1-456b-8665-d6b1c9329cf2
+		lineageTag: 36f27c5b-1869-4cfd-9f91-8e761a5e4048
 		summarizeBy: none
 		sourceColumn: StoreID
 
@@ -52,7 +52,7 @@ table FactSales
 
 	column Channel
 		dataType: string
-		lineageTag: 836007f3-8a0f-4193-a7ce-2ce1590ec57f
+		lineageTag: d8ea56d9-a258-46ae-98e5-3214fcfc8e9a
 		summarizeBy: none
 		sourceColumn: Channel
 
@@ -60,7 +60,7 @@ table FactSales
 
 	column OrderStatus
 		dataType: string
-		lineageTag: 75d84506-0d67-4fc8-ad7d-723cb5e1a968
+		lineageTag: 5991f874-79b3-4662-8d9c-baccf0922bdb
 		summarizeBy: none
 		sourceColumn: OrderStatus
 
@@ -68,7 +68,7 @@ table FactSales
 
 	column PaymentMethod
 		dataType: string
-		lineageTag: 4360c48a-3d67-4a1b-8164-767e7e8cb96c
+		lineageTag: 4a603cbb-da6b-47b0-9a2b-03420deaf14f
 		summarizeBy: none
 		sourceColumn: PaymentMethod
 
@@ -77,7 +77,7 @@ table FactSales
 	column Quantity
 		dataType: int64
 		formatString: 0
-		lineageTag: 6a7b1c30-1c23-497b-9207-f48ae427c2e7
+		lineageTag: 93cd1706-eaf3-4f67-a84b-a4db2d99fa69
 		summarizeBy: sum
 		sourceColumn: Quantity
 
@@ -85,7 +85,7 @@ table FactSales
 
 	column UnitPrice
 		dataType: double
-		lineageTag: f41f8f60-9f6c-4c34-b259-cccdc5a65f9c
+		lineageTag: 9032d740-b5e0-41bb-985b-ddb1f28cbff2
 		summarizeBy: sum
 		sourceColumn: UnitPrice
 
@@ -95,7 +95,7 @@ table FactSales
 
 	column DiscountRate
 		dataType: double
-		lineageTag: eb3dcdd3-d524-4662-ae41-9c932f0ab831
+		lineageTag: 4f9a2e61-0b88-4c17-89b2-35fba241e5f4
 		summarizeBy: sum
 		sourceColumn: DiscountRate
 
@@ -105,7 +105,7 @@ table FactSales
 
 	column GrossSalesKES
 		dataType: double
-		lineageTag: 54783e34-70b1-4f8e-9db2-5ae9e3c47b27
+		lineageTag: 6c4b5723-0623-409a-9772-e60bdea25204
 		summarizeBy: sum
 		sourceColumn: GrossSalesKES
 
@@ -115,7 +115,7 @@ table FactSales
 
 	column NetSalesKES
 		dataType: double
-		lineageTag: 40ca963e-5513-4795-ba5f-b5ba8d7f46c2
+		lineageTag: e5197cf2-fe8c-452c-b9d9-5fed3c48f4d6
 		summarizeBy: sum
 		sourceColumn: NetSalesKES
 
@@ -123,8 +123,9 @@ table FactSales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition FactSales = m
+	partition 'FactSales (2)' = m
 		mode: import
+		queryGroup: 01_stage
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
@@ -133,6 +134,8 @@ table FactSales
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountRate", type number}, {"GrossSalesKES", type number}, {"NetSalesKES", type number}})
 				in
 				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
 

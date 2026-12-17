@@ -1,9 +1,9 @@
-table DATA_DICTIONARY
-	lineageTag: 806de4ea-9d86-4cd8-981e-a3665650165d
+table 'DATA_DICTIONARY (2)'
+	lineageTag: d899597a-e2c7-4f33-8ba3-b3b1e4a80cbb
 
 	column Column1
 		dataType: string
-		lineageTag: a0224b92-8c20-44d4-8aa2-50ad18e6709a
+		lineageTag: 39854397-1148-4028-83c3-35e8afc39a1e
 		summarizeBy: none
 		sourceColumn: Column1
 
@@ -11,7 +11,7 @@ table DATA_DICTIONARY
 
 	column Column2
 		dataType: string
-		lineageTag: 3d17c3cd-1c9e-4c8b-aa1b-b231fc3c480d
+		lineageTag: 41e7725f-3efe-4901-82e8-8700ef315a5b
 		summarizeBy: none
 		sourceColumn: Column2
 
@@ -19,7 +19,7 @@ table DATA_DICTIONARY
 
 	column Column3
 		dataType: string
-		lineageTag: 5e0b9c24-0f34-4601-aea9-d732de90e976
+		lineageTag: 92940f97-aad3-4571-a5da-c0a688e50560
 		summarizeBy: none
 		sourceColumn: Column3
 
@@ -27,14 +27,15 @@ table DATA_DICTIONARY
 
 	column Column4
 		dataType: string
-		lineageTag: 4fc54e33-b6e3-401a-9d28-86ba64f72984
+		lineageTag: d82f6eec-12a0-465d-be62-a08f8be9b5b0
 		summarizeBy: none
 		sourceColumn: Column4
 
 		annotation SummarizationSetBy = Automatic
 
-	partition DATA_DICTIONARY = m
+	partition 'DATA_DICTIONARY (2)' = m
 		mode: import
+		queryGroup: 01_stage
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
@@ -42,6 +43,4 @@ table DATA_DICTIONARY
 				    #"Changed Type" = Table.TransformColumnTypes(DATA_DICTIONARY_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}})
 				in
 				    #"Changed Type"
-
-	annotation PBI_ResultType = Table
 

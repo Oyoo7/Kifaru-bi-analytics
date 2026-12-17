@@ -1,9 +1,9 @@
-table Products
-	lineageTag: cacd20fc-d638-4778-b2ec-feb5771e3e35
+table 'Products (2)'
+	lineageTag: 23259059-381c-4bd9-8df6-53a1c8d1eb3a
 
 	column ProductID
 		dataType: string
-		lineageTag: e4087b52-6dc0-4803-9f19-99b968f6f2fd
+		lineageTag: cafaa8b7-36d5-4591-b7a8-4222859baddf
 		summarizeBy: none
 		sourceColumn: ProductID
 
@@ -11,7 +11,7 @@ table Products
 
 	column ProductName
 		dataType: string
-		lineageTag: 7a877e1a-697c-412b-ab5c-17eaabc7bca4
+		lineageTag: 25258ec7-88a6-43e2-b392-af586dd0329a
 		summarizeBy: none
 		sourceColumn: ProductName
 
@@ -19,7 +19,7 @@ table Products
 
 	column Category
 		dataType: string
-		lineageTag: b0e73b08-f1f7-43ff-8ad6-c53e8110160f
+		lineageTag: 4e0c7f69-003b-4d90-aa0b-235950f68f51
 		summarizeBy: none
 		sourceColumn: Category
 
@@ -27,7 +27,7 @@ table Products
 
 	column Subcategory
 		dataType: string
-		lineageTag: e97d55b5-ac10-4c74-ba2e-610a3d829d7b
+		lineageTag: aa9c148a-5c62-4f0c-b725-2ccb870fab9a
 		summarizeBy: none
 		sourceColumn: Subcategory
 
@@ -35,7 +35,7 @@ table Products
 
 	column UnitCost
 		dataType: double
-		lineageTag: 05a2e9c8-edef-426f-8df4-b61af6c77991
+		lineageTag: ca02a2e3-2c8a-4a85-b9e4-5ee9ca4c6bcd
 		summarizeBy: none
 		sourceColumn: UnitCost
 
@@ -45,7 +45,7 @@ table Products
 
 	column UnitPrice
 		dataType: double
-		lineageTag: d95ff850-da95-4700-a25a-75982f8f4072
+		lineageTag: f320c40a-fe1c-46ca-a8d9-a2162ce1d4cb
 		summarizeBy: none
 		sourceColumn: UnitPrice
 
@@ -55,14 +55,15 @@ table Products
 
 	column Supplier
 		dataType: string
-		lineageTag: 1d3a6486-b9e4-400b-a668-197124be0c92
+		lineageTag: 019cd498-8552-4288-b679-bb2cf79565aa
 		summarizeBy: none
 		sourceColumn: Supplier
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Products = m
+	partition 'Products (2)' = m
 		mode: import
+		queryGroup: 01_stage
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
@@ -71,6 +72,4 @@ table Products
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductID", type text}, {"ProductName", type text}, {"Category", type text}, {"Subcategory", type text}, {"UnitCost", type number}, {"UnitPrice", type number}, {"Supplier", type text}})
 				in
 				    #"Changed Type"
-
-	annotation PBI_ResultType = Table
 

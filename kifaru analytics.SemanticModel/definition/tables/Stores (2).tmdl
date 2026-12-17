@@ -1,9 +1,9 @@
-table Stores
-	lineageTag: fad16ea4-f03d-457b-a2c7-c72eb808f58c
+table 'Stores (2)'
+	lineageTag: 49a9fd04-236f-471d-aed3-7f147676e79f
 
 	column Column1
 		dataType: string
-		lineageTag: b03382e8-3a95-4790-bcbd-78c697b786df
+		lineageTag: 2a7a647e-11fd-4a62-9338-680607921cfa
 		summarizeBy: none
 		sourceColumn: Column1
 
@@ -11,7 +11,7 @@ table Stores
 
 	column Column2
 		dataType: string
-		lineageTag: 11796175-e81c-44dd-b06b-8125c1f68f45
+		lineageTag: 465ebdf5-6e05-4035-81a2-f18d8179c0a1
 		summarizeBy: none
 		sourceColumn: Column2
 
@@ -19,7 +19,7 @@ table Stores
 
 	column Column3
 		dataType: string
-		lineageTag: 5b57e77e-f81e-4651-868c-ac3f412327d1
+		lineageTag: bde62a32-849f-40e6-91ea-67981d9a82b6
 		summarizeBy: none
 		sourceColumn: Column3
 
@@ -27,7 +27,7 @@ table Stores
 
 	column Column4
 		dataType: string
-		lineageTag: 35484cbd-43b5-45e4-b015-eb36f06c1e16
+		lineageTag: e2bcb167-b086-408b-9543-ca53b20b91d0
 		summarizeBy: none
 		sourceColumn: Column4
 
@@ -35,14 +35,15 @@ table Stores
 
 	column Column5
 		dataType: string
-		lineageTag: 0cea0cd6-0191-438b-b05f-5769638439b5
+		lineageTag: 8f717c52-d6e7-44c0-9424-66720d843caa
 		summarizeBy: none
 		sourceColumn: Column5
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Stores = m
+	partition 'Stores (2)' = m
 		mode: import
+		queryGroup: 01_stage
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
@@ -50,6 +51,4 @@ table Stores
 				    #"Changed Type" = Table.TransformColumnTypes(Stores_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}})
 				in
 				    #"Changed Type"
-
-	annotation PBI_ResultType = Table
 

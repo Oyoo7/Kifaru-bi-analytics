@@ -1,9 +1,9 @@
-table Customers
-	lineageTag: 5514929a-7cd5-49e8-abd7-efdbf799b62c
+table 'Customers (2)'
+	lineageTag: 7fc26e51-c571-43e8-a708-f4f606df14b4
 
 	column CustomerID
 		dataType: string
-		lineageTag: f69551e0-2b54-4472-8864-4f59dbe5f1c4
+		lineageTag: c10ebfca-d1be-43da-8a04-530c0ad6ca3e
 		summarizeBy: none
 		sourceColumn: CustomerID
 
@@ -11,7 +11,7 @@ table Customers
 
 	column CustomerName
 		dataType: string
-		lineageTag: 3c85536f-8ffb-4397-9ffe-6e18b00a2d60
+		lineageTag: f8259203-4db6-4c0b-9437-d7806f8e4f2b
 		summarizeBy: none
 		sourceColumn: CustomerName
 
@@ -19,7 +19,7 @@ table Customers
 
 	column Region
 		dataType: string
-		lineageTag: bfc50d12-31eb-4358-bd03-ed1266157067
+		lineageTag: f4aa8c41-2d93-4645-83f6-ae129833ee12
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -27,7 +27,7 @@ table Customers
 
 	column Town
 		dataType: string
-		lineageTag: 9d10d1d7-a005-4cb3-9213-f90eca1b4a42
+		lineageTag: dba01a77-029b-4a2d-a8b6-7259b85a12de
 		summarizeBy: none
 		sourceColumn: Town
 
@@ -35,7 +35,7 @@ table Customers
 
 	column Segment
 		dataType: string
-		lineageTag: bbbb1c09-1fb7-4f6e-8150-992c0d5b8f08
+		lineageTag: b0b9128b-9bd2-4bdf-a92c-f324dd248563
 		summarizeBy: none
 		sourceColumn: Segment
 
@@ -44,14 +44,15 @@ table Customers
 	column JoinDate
 		dataType: int64
 		formatString: 0
-		lineageTag: 4c993f0c-6e50-4df0-b455-2c8383861b82
+		lineageTag: 3526c225-592c-4bf2-90eb-0f31c79648e3
 		summarizeBy: sum
 		sourceColumn: JoinDate
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Customers = m
+	partition 'Customers (2)' = m
 		mode: import
+		queryGroup: 01_stage
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
@@ -60,6 +61,4 @@ table Customers
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"CustomerName", type text}, {"Region", type text}, {"Town", type text}, {"Segment", type text}, {"JoinDate", Int64.Type}})
 				in
 				    #"Changed Type"
-
-	annotation PBI_ResultType = Table
 
