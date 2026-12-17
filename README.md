@@ -1,0 +1,1 @@
+An end to end bi analytics project from modelling to an interactive user dashboard using synthetic business data
