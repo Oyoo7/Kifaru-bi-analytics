@@ -1,0 +1,65 @@
+table Customers
+	lineageTag: 5514929a-7cd5-49e8-abd7-efdbf799b62c
+
+	column CustomerID
+		dataType: string
+		lineageTag: f69551e0-2b54-4472-8864-4f59dbe5f1c4
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 3c85536f-8ffb-4397-9ffe-6e18b00a2d60
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: bfc50d12-31eb-4358-bd03-ed1266157067
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Town
+		dataType: string
+		lineageTag: 9d10d1d7-a005-4cb3-9213-f90eca1b4a42
+		summarizeBy: none
+		sourceColumn: Town
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: bbbb1c09-1fb7-4f6e-8150-992c0d5b8f08
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoinDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c993f0c-6e50-4df0-b455-2c8383861b82
+		summarizeBy: sum
+		sourceColumn: JoinDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+				    Customers_Sheet = Source{[Item="Customers",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"CustomerName", type text}, {"Region", type text}, {"Town", type text}, {"Segment", type text}, {"JoinDate", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

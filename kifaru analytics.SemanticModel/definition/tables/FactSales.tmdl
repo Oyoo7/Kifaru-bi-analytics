@@ -1,0 +1,138 @@
+table FactSales
+	lineageTag: 324b5fde-b11b-4b08-ab34-a5995847b553
+
+	column OrderLineID
+		dataType: string
+		lineageTag: 587dd9eb-9294-4027-8663-7c0e387e1c7e
+		summarizeBy: none
+		sourceColumn: OrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: string
+		lineageTag: 6b9b9834-7c60-4268-a1b0-66df78a297d4
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: int64
+		formatString: 0
+		lineageTag: d0477bf3-6cd3-42df-8700-e36949aec42f
+		summarizeBy: sum
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: ca1c8ea9-4072-45d3-9e15-671f6a5d8f3b
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: 0028fac5-cb0d-4ca3-af75-dc3ad203f3a5
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: string
+		lineageTag: 07c97500-f4a1-456b-8665-d6b1c9329cf2
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 836007f3-8a0f-4193-a7ce-2ce1590ec57f
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderStatus
+		dataType: string
+		lineageTag: 75d84506-0d67-4fc8-ad7d-723cb5e1a968
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: 4360c48a-3d67-4a1b-8164-767e7e8cb96c
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a7b1c30-1c23-497b-9207-f48ae427c2e7
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: f41f8f60-9f6c-4c34-b259-cccdc5a65f9c
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountRate
+		dataType: double
+		lineageTag: eb3dcdd3-d524-4662-ae41-9c932f0ab831
+		summarizeBy: sum
+		sourceColumn: DiscountRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossSalesKES
+		dataType: double
+		lineageTag: 54783e34-70b1-4f8e-9db2-5ae9e3c47b27
+		summarizeBy: sum
+		sourceColumn: GrossSalesKES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetSalesKES
+		dataType: double
+		lineageTag: 40ca963e-5513-4795-ba5f-b5ba8d7f46c2
+		summarizeBy: sum
+		sourceColumn: NetSalesKES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+				    FactSales_Sheet = Source{[Item="FactSales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(FactSales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountRate", type number}, {"GrossSalesKES", type number}, {"NetSalesKES", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

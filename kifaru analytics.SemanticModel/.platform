@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "kifaru analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1dc8ce8f-b7a3-4e13-b38f-a2f294c69b3b"
+  }
+}

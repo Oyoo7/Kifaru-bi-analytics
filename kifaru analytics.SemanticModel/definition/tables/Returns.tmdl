@@ -1,0 +1,68 @@
+table Returns
+	lineageTag: bc4bc119-a86e-492b-a229-27db26ed1a6d
+
+	column ReturnID
+		dataType: string
+		lineageTag: b513324d-e830-42d7-917e-3f54f71ff72f
+		summarizeBy: none
+		sourceColumn: ReturnID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineID
+		dataType: string
+		lineageTag: 8ea394b8-dc5b-4839-9266-dbfb4d79807f
+		summarizeBy: none
+		sourceColumn: OrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 2968a04b-b730-419b-a862-f2a5ad4507fa
+		summarizeBy: sum
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnedQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e7ccd59-6ea5-4aff-8168-dad6f4bf542c
+		summarizeBy: sum
+		sourceColumn: ReturnedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundAmountKES
+		dataType: double
+		lineageTag: 374cbb26-1176-4138-b02f-8f9196028c32
+		summarizeBy: sum
+		sourceColumn: RefundAmountKES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnReason
+		dataType: string
+		lineageTag: 6922ccbf-f1bf-4c95-8a41-9d2f8953d12c
+		summarizeBy: none
+		sourceColumn: ReturnReason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+				    Returns_Sheet = Source{[Item="Returns",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Returns_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReturnID", type text}, {"OrderLineID", type text}, {"ReturnDate", Int64.Type}, {"ReturnedQuantity", Int64.Type}, {"RefundAmountKES", type number}, {"ReturnReason", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

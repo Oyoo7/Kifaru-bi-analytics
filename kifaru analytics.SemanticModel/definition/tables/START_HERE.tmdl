@@ -1,0 +1,31 @@
+table START_HERE
+	lineageTag: 15de5620-38f7-4b45-8401-1def7bfeae10
+
+	column Column1
+		dataType: string
+		lineageTag: 17448680-01b7-419a-bb21-fa0b20c94ae8
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 5bb49092-a855-4bed-9807-a3a8e12e0eef
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition START_HERE = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+				    START_HERE_Sheet = Source{[Item="START_HERE",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(START_HERE_Sheet,{{"Column1", type text}, {"Column2", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

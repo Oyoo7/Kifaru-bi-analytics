@@ -1,0 +1,23 @@
+relationship AutoDetected_9e28203b-bbb7-4b75-b64e-e9978118fd98
+	fromColumn: Orders.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship AutoDetected_ef990166-2f96-493e-afc7-aa45fae10c98
+	fromColumn: FactSales.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship AutoDetected_d6d02e51-9726-4906-a5f3-cfc1473a7f77
+	isActive: false
+	fromColumn: FactSales.OrderID
+	toColumn: Orders.OrderID
+
+relationship AutoDetected_eb3bc75e-53cc-4e05-92b5-38f19f0a3961
+	fromColumn: FactSales.ProductID
+	toColumn: Products.ProductID
+
+relationship AutoDetected_1b72ecd8-360f-4226-ad35-ab3c04de02e6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Returns.OrderLineID
+	toColumn: FactSales.OrderLineID
+
