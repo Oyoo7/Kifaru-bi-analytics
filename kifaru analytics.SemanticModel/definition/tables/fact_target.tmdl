@@ -1,41 +1,46 @@
-table 'Targets (2)'
+table fact_target
 	lineageTag: bfbf7d02-c61a-487c-9eef-98553f588481
 
-	column MonthStart
+	column month_start
 		dataType: int64
 		formatString: 0
 		lineageTag: a57f079a-8ea1-472e-a477-eac22fa45321
 		summarizeBy: sum
-		sourceColumn: MonthStart
+		sourceColumn: month_start
 
 		annotation SummarizationSetBy = Automatic
 
-	column StoreID
+	column store_id
 		dataType: string
 		lineageTag: 1c34fde6-1f01-4cd5-84c2-b1b2f83e276b
 		summarizeBy: none
-		sourceColumn: StoreID
+		sourceColumn: store_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column SalesTargetKES
+	column sales_target
 		dataType: int64
 		formatString: 0
 		lineageTag: 0941f5e8-9737-4e85-a07e-f0b80cea4105
 		summarizeBy: sum
-		sourceColumn: SalesTargetKES
+		sourceColumn: sales_target
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'Targets (2)' = m
+	partition fact_target = m
 		mode: import
-		queryGroup: 01_stage
+		queryGroup: 02_facts
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
 				    Targets_Sheet = Source{[Item="Targets",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Targets_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MonthStart", Int64.Type}, {"StoreID", type text}, {"SalesTargetKES", Int64.Type}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MonthStart", Int64.Type}, {"StoreID", type text}, {"SalesTargetKES", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"MonthStart", "month_start"}, {"StoreID", "store_id"}, {"SalesTargetKES", "sales_target"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

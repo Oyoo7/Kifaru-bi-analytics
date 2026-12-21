@@ -1,0 +1,61 @@
+table dim_stores
+	lineageTag: 49a9fd04-236f-471d-aed3-7f147676e79f
+
+	column store_id
+		dataType: string
+		lineageTag: bc0ae377-0ab9-4a9a-af62-bdbb09a6cd83
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: a755ca08-73e2-425d-8d63-2954f3db7b8f
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 6e56622b-ba60-41da-a924-c90a56ed24c7
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column town
+		dataType: string
+		lineageTag: 9734512f-e43d-479d-9467-fc4725eb2790
+		summarizeBy: none
+		sourceColumn: town
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 579c34fe-a495-4dc1-860a-b074761bb34b
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stores = m
+		mode: import
+		queryGroup: 03_dimension
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+				    Stores_Sheet = Source{[Item="Stores",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Stores_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"StoreID", type text}, {"StoreName", type text}, {"Region", type text}, {"Town", type text}, {"StoreType", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"StoreID", "store_id"}, {"StoreName", "store_name"}, {"Region", "region"}, {"Town", "town"}, {"StoreType", "store_type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

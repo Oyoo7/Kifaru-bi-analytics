@@ -1,139 +1,140 @@
-table 'FactSales (2)'
+table facts_sales
 	lineageTag: 4bd1bc9b-2576-46a6-8d87-8931b0586a87
 
-	column OrderLineID
+	column orderline_id
 		dataType: string
 		lineageTag: e0e65612-a7f6-4a59-98a2-125f6b11f97c
 		summarizeBy: none
-		sourceColumn: OrderLineID
+		sourceColumn: orderline_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column OrderID
+	column order_id
 		dataType: string
 		lineageTag: c6650861-a20d-4863-b03e-59f01f29e78b
 		summarizeBy: none
-		sourceColumn: OrderID
+		sourceColumn: order_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column OrderDate
+	column order_date
 		dataType: int64
 		formatString: 0
 		lineageTag: 984416b6-d066-44c8-877d-a9e27a5db3a8
 		summarizeBy: sum
-		sourceColumn: OrderDate
+		sourceColumn: order_date
 
 		annotation SummarizationSetBy = Automatic
 
-	column CustomerID
+	column customer_id
 		dataType: string
 		lineageTag: f0798125-725e-4b57-81b1-7bf9e359d255
 		summarizeBy: none
-		sourceColumn: CustomerID
+		sourceColumn: customer_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column ProductID
+	column product_id
 		dataType: string
 		lineageTag: b25b3851-9cca-4e72-ae6e-d643dd13a96e
 		summarizeBy: none
-		sourceColumn: ProductID
+		sourceColumn: product_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column StoreID
+	column store_id
 		dataType: string
 		lineageTag: 36f27c5b-1869-4cfd-9f91-8e761a5e4048
 		summarizeBy: none
-		sourceColumn: StoreID
+		sourceColumn: store_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column Channel
+	column channel
 		dataType: string
 		lineageTag: d8ea56d9-a258-46ae-98e5-3214fcfc8e9a
 		summarizeBy: none
-		sourceColumn: Channel
+		sourceColumn: channel
 
 		annotation SummarizationSetBy = Automatic
 
-	column OrderStatus
+	column order_status
 		dataType: string
 		lineageTag: 5991f874-79b3-4662-8d9c-baccf0922bdb
 		summarizeBy: none
-		sourceColumn: OrderStatus
+		sourceColumn: order_status
 
 		annotation SummarizationSetBy = Automatic
 
-	column PaymentMethod
+	column payment_method
 		dataType: string
 		lineageTag: 4a603cbb-da6b-47b0-9a2b-03420deaf14f
 		summarizeBy: none
-		sourceColumn: PaymentMethod
+		sourceColumn: payment_method
 
 		annotation SummarizationSetBy = Automatic
 
-	column Quantity
+	column quantity
 		dataType: int64
 		formatString: 0
 		lineageTag: 93cd1706-eaf3-4f67-a84b-a4db2d99fa69
 		summarizeBy: sum
-		sourceColumn: Quantity
+		sourceColumn: quantity
 
 		annotation SummarizationSetBy = Automatic
 
-	column UnitPrice
+	column unit_price
 		dataType: double
 		lineageTag: 9032d740-b5e0-41bb-985b-ddb1f28cbff2
 		summarizeBy: sum
-		sourceColumn: UnitPrice
+		sourceColumn: unit_price
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column DiscountRate
+	column discount_rate
 		dataType: double
 		lineageTag: 4f9a2e61-0b88-4c17-89b2-35fba241e5f4
 		summarizeBy: sum
-		sourceColumn: DiscountRate
+		sourceColumn: discount_rate
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column GrossSalesKES
+	column grosssaleskes
 		dataType: double
 		lineageTag: 6c4b5723-0623-409a-9772-e60bdea25204
 		summarizeBy: sum
-		sourceColumn: GrossSalesKES
+		sourceColumn: grosssaleskes
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column NetSalesKES
+	column net_saleskes
 		dataType: double
 		lineageTag: e5197cf2-fe8c-452c-b9d9-5fed3c48f4d6
 		summarizeBy: sum
-		sourceColumn: NetSalesKES
+		sourceColumn: net_saleskes
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition 'FactSales (2)' = m
+	partition facts_sales = m
 		mode: import
-		queryGroup: 01_stage
+		queryGroup: 02_facts
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
 				    FactSales_Sheet = Source{[Item="FactSales",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(FactSales_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountRate", type number}, {"GrossSalesKES", type number}, {"NetSalesKES", type number}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountRate", type number}, {"GrossSalesKES", type number}, {"NetSalesKES", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"OrderLineID", "orderline_id"}, {"OrderID", "order_id"}, {"OrderDate", "order_date"}, {"CustomerID", "customer_id"}, {"ProductID", "product_id"}, {"StoreID", "store_id"}, {"Channel", "channel"}, {"OrderStatus", "order_status"}, {"PaymentMethod", "payment_method"}, {"Quantity", "quantity"}, {"UnitPrice", "unit_price"}, {"DiscountRate", "discount_rate"}, {"GrossSalesKES", "grosssaleskes"}, {"NetSalesKES", "net_saleskes"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

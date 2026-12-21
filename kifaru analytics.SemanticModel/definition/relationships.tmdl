@@ -1,23 +1,22 @@
-relationship AutoDetected_0887bb1f-dbd7-4f40-87da-ae8a94d73b9d
-	fromColumn: 'Orders (2)'.CustomerID
-	toColumn: 'Customers (2)'.CustomerID
-
 relationship AutoDetected_76cdc040-104a-438f-a186-0338ccd91bad
-	fromColumn: 'FactSales (2)'.CustomerID
-	toColumn: 'Customers (2)'.CustomerID
-
-relationship AutoDetected_b1ffe009-ad0e-4fca-a846-0340b5ef5f6c
-	isActive: false
-	fromColumn: 'FactSales (2)'.OrderID
-	toColumn: 'Orders (2)'.OrderID
+	fromColumn: facts_sales.customer_id
+	toColumn: dim_customers.customer_id
 
 relationship AutoDetected_4b68bd8a-4640-4937-884d-4d9cd3f14f53
-	fromColumn: 'FactSales (2)'.ProductID
-	toColumn: 'Products (2)'.ProductID
+	fromColumn: facts_sales.product_id
+	toColumn: dim_products.product_id
 
 relationship AutoDetected_39e7956c-d897-4834-8db6-121c7c0a859d
 	crossFilteringBehavior: bothDirections
 	fromCardinality: one
-	fromColumn: 'Returns (2)'.OrderLineID
-	toColumn: 'FactSales (2)'.OrderLineID
+	fromColumn: fact_returns.orderline_id
+	toColumn: facts_sales.orderline_id
+
+relationship AutoDetected_da4c176b-ba6d-4f9d-ae6b-e960b420ebc3
+	fromColumn: fact_target.store_id
+	toColumn: dim_stores.store_id
+
+relationship AutoDetected_f6461b89-185b-432e-a82e-fdf0e26f4e1d
+	fromColumn: facts_sales.store_id
+	toColumn: dim_stores.store_id
 

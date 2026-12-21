@@ -1,0 +1,44 @@
+expression 'DATA_DICTIONARY (2)' =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+		    DATA_DICTIONARY_Sheet = Source{[Item="DATA_DICTIONARY",Kind="Sheet"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(DATA_DICTIONARY_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 7fbae519-bc6a-459b-8fab-81cf1063fbf0
+	queryGroup: 04_support
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'PRACTICE_TASKS (2)' =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+		    PRACTICE_TASKS_Sheet = Source{[Item="PRACTICE_TASKS",Kind="Sheet"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(PRACTICE_TASKS_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 9c874005-8ecd-4dc6-afc5-5f2464695a94
+	queryGroup: 04_support
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression dim_orders =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+		    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"OrderID", "order_id"}, {"OrderDate", "order_date"}, {"CustomerID", "customer_id"}, {"StoreID", "store_id"}, {"Channel", "channel"}, {"OrderStatus", "order_status"}, {"PaymentMethod", "payment_method"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 68be8d60-c2cc-40a8-9c3e-163584ffa16e
+	queryGroup: 04_support
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
