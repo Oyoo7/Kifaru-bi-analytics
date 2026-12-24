@@ -1,22 +1,12 @@
-relationship AutoDetected_76cdc040-104a-438f-a186-0338ccd91bad
+relationship b9683297-e8f6-c48d-beab-87a441947589
 	fromColumn: facts_sales.customer_id
 	toColumn: dim_customers.customer_id
 
-relationship AutoDetected_4b68bd8a-4640-4937-884d-4d9cd3f14f53
+relationship f91fc45e-7bdc-df39-5df4-20e2c9c9fff4
 	fromColumn: facts_sales.product_id
 	toColumn: dim_products.product_id
 
-relationship AutoDetected_39e7956c-d897-4834-8db6-121c7c0a859d
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: fact_returns.orderline_id
-	toColumn: facts_sales.orderline_id
-
-relationship AutoDetected_da4c176b-ba6d-4f9d-ae6b-e960b420ebc3
-	fromColumn: fact_target.store_id
-	toColumn: dim_stores.store_id
-
-relationship AutoDetected_f6461b89-185b-432e-a82e-fdf0e26f4e1d
+relationship 9ddc1dcd-4d7c-0a83-388e-f29d5c36ecf0
 	fromColumn: facts_sales.store_id
 	toColumn: dim_stores.store_id
 
