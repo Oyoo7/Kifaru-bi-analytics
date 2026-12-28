@@ -36,6 +36,7 @@ ref table 'START_HERE (2)'
 ref table fact_target
 ref table dim_stores
 ref table facts_sales
+ref table dim_orders
 
 ref cultureInfo en-US
 

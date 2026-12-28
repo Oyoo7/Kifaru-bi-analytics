@@ -1,0 +1,53 @@
+table dim_orders
+	lineageTag: 91486b88-a1d8-4dd3-b56b-709d2013bccd
+
+	column order_id
+		dataType: string
+		lineageTag: 9811af7c-3d2d-4425-937c-01fe5a61b4d0
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: e2076f1e-00aa-43cd-a603-bfeafece00d2
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: f02aef98-2c13-4c33-b93a-463811e07106
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 2a7d9e69-5231-452e-85ef-8b899a3d02c1
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_orders = m
+		mode: import
+		queryGroup: 03_dimension
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"OrderID", "order_id"}, {"OrderDate", "order_date"}, {"CustomerID", "customer_id"}, {"StoreID", "store_id"}, {"Channel", "channel"}, {"OrderStatus", "order_status"}, {"PaymentMethod", "payment_method"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"order_date", "customer_id", "store_id"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

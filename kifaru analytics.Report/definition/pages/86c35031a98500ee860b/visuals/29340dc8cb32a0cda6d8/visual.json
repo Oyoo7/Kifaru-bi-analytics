@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "2b217d46b6264bcc39c1",
+  "name": "29340dc8cb32a0cda6d8",
   "position": {
     "x": 11.338669865510161,
     "y": 0,
-    "z": 0,
-    "height": 289.13608157050913,
-    "width": 306.14408636877437,
-    "tabOrder": 0
+    "z": 3,
+    "height": 297.64008396964175,
+    "width": 351.498765830815,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "cardVisual",
@@ -22,17 +22,17 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "facts_sales"
+                          "Entity": "dim_orders"
                         }
                       },
-                      "Property": "grosssaleskes"
+                      "Property": "order_id"
                     }
                   },
-                  "Function": 0
+                  "Function": 5
                 }
               },
-              "queryRef": "Sum(facts_sales.grosssaleskes)",
-              "nativeQueryRef": "Sum of grosssaleskes"
+              "queryRef": "Min(dim_orders.order_id)",
+              "nativeQueryRef": "Count of order_id"
             }
           ]
         }
@@ -43,20 +43,20 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "3fe28453d2d864859c76",
+        "name": "0180036cd5068c771021",
         "field": {
           "Aggregation": {
             "Expression": {
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "facts_sales"
+                    "Entity": "dim_orders"
                   }
                 },
-                "Property": "grosssaleskes"
+                "Property": "order_id"
               }
             },
-            "Function": 0
+            "Function": 5
           }
         },
         "type": "Advanced"

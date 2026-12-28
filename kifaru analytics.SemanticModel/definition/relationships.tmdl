@@ -10,3 +10,11 @@ relationship 9ddc1dcd-4d7c-0a83-388e-f29d5c36ecf0
 	fromColumn: facts_sales.store_id
 	toColumn: dim_stores.store_id
 
+relationship 5b09b9ab-df41-0c04-81ef-2d38a125e0c5
+	fromColumn: fact_target.store_id
+	toColumn: dim_stores.store_id
+
+relationship 51c81836-55b8-48b0-4512-fb8f65ba3244
+	fromColumn: facts_sales.order_id
+	toColumn: dim_orders.order_id
+

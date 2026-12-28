@@ -52,30 +52,6 @@ table facts_sales
 
 		annotation SummarizationSetBy = Automatic
 
-	column channel
-		dataType: string
-		lineageTag: 49e4416b-0758-4685-83ad-ebc5a0570a96
-		summarizeBy: none
-		sourceColumn: channel
-
-		annotation SummarizationSetBy = Automatic
-
-	column order_status
-		dataType: string
-		lineageTag: e1598832-ec53-4fb3-8f99-e4ee139c264f
-		summarizeBy: none
-		sourceColumn: order_status
-
-		annotation SummarizationSetBy = Automatic
-
-	column payment_method
-		dataType: string
-		lineageTag: 2a874cf6-494b-4b44-bc14-de37e4bd0bd2
-		summarizeBy: none
-		sourceColumn: payment_method
-
-		annotation SummarizationSetBy = Automatic
-
 	column quantity
 		dataType: int64
 		formatString: 0
@@ -134,9 +110,10 @@ table facts_sales
 				    FactSales_Sheet = Source{[Item="FactSales",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(FactSales_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountRate", type number}, {"GrossSalesKES", type number}, {"NetSalesKES", type number}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"OrderLineID", "orderline_id"}, {"OrderID", "order_id"}, {"OrderDate", "order_date"}, {"CustomerID", "customer_id"}, {"ProductID", "product_id"}, {"StoreID", "store_id"}, {"Channel", "channel"}, {"OrderStatus", "order_status"}, {"PaymentMethod", "payment_method"}, {"Quantity", "quantity"}, {"UnitPrice", "unit_price"}, {"DiscountRate", "discount_rate"}, {"GrossSalesKES", "grosssaleskes"}, {"NetSalesKES", "net_saleskes"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"OrderLineID", "orderline_id"}, {"OrderID", "order_id"}, {"OrderDate", "order_date"}, {"CustomerID", "customer_id"}, {"ProductID", "product_id"}, {"StoreID", "store_id"}, {"Channel", "channel"}, {"OrderStatus", "order_status"}, {"PaymentMethod", "payment_method"}, {"Quantity", "quantity"}, {"UnitPrice", "unit_price"}, {"DiscountRate", "discount_rate"}, {"GrossSalesKES", "grosssaleskes"}, {"NetSalesKES", "net_saleskes"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"order_status", "payment_method", "channel"})
 				in
-				    #"Renamed Columns"
+				    #"Removed Columns"
 
 	changedProperty = IsHidden
 
