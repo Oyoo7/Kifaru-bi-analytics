@@ -1,0 +1,55 @@
+table _measure
+	lineageTag: c171943b-d305-4410-bd3f-8d713efb0bbb
+
+	measure total_customers = COUNT(dim_customers[customer_id])
+		formatString: 0
+		lineageTag: 3b925e40-bb65-4b55-8836-bc1e3a7093ec
+
+	measure totalorders = count(dim_orders[order_id])
+		formatString: 0
+		lineageTag: 6d62e4c5-731b-4d7b-9d04-0bec09c40c6c
+
+	measure total_products = count(dim_products[product_id])
+		formatString: 0
+		lineageTag: 4ac10c6b-dc2b-4bd5-9112-e7c1b9cd60d3
+
+	measure total_stores = count(dim_stores[store_id])
+		formatString: 0
+		lineageTag: 2741734f-996e-4379-a6b5-cbd264710b17
+
+	measure sales_target = sum(fact_target[sales_target])
+		formatString: 0
+		lineageTag: d164a38b-bf07-4f4e-8f14-8e3c63d91d49
+
+	measure total_discount = sum(facts_sales[discount_rate])
+		lineageTag: b02741a4-ef0a-4121-9884-2ecced1666f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_gross_sale = sum(facts_sales[grosssaleskes])
+		lineageTag: 3334fbb8-751b-4648-b6dc-aea369cbf45b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_net_sales = sum(facts_sales[net_saleskes])
+		lineageTag: 6262a66d-235b-40d3-936a-faa03599679d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: 5aca4677-8376-49bd-937e-9a9e99e7341a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 7825183d00ef4109b10cb1fb54df1838
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

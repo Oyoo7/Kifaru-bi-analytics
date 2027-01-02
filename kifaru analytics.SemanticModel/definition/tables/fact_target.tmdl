@@ -2,13 +2,20 @@ table fact_target
 	lineageTag: bfbf7d02-c61a-487c-9eef-98553f588481
 
 	column month_start
-		dataType: int64
-		formatString: 0
+		dataType: dateTime
+		formatString: Long Date
 		lineageTag: a57f079a-8ea1-472e-a477-eac22fa45321
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month_start
 
+		variation Variation
+			isDefault
+			relationship: 90c45f1f-53a3-4400-86e1-caf99057f784
+			defaultHierarchy: LocalDateTable_e75b5354-6ad6-4a94-943f-b86d56c8aec4.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column store_id
 		dataType: string
@@ -36,9 +43,10 @@ table fact_target
 				    Targets_Sheet = Source{[Item="Targets",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Targets_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MonthStart", Int64.Type}, {"StoreID", type text}, {"SalesTargetKES", Int64.Type}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"MonthStart", "month_start"}, {"StoreID", "store_id"}, {"SalesTargetKES", "sales_target"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"MonthStart", "month_start"}, {"StoreID", "store_id"}, {"SalesTargetKES", "sales_target"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"month_start", type date}})
 				in
-				    #"Renamed Columns"
+				    #"Changed Type1"
 
 	annotation PBI_NavigationStepName = Navigation
 

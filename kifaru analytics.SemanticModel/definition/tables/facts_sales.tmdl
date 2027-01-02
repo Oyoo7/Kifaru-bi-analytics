@@ -20,13 +20,20 @@ table facts_sales
 		annotation SummarizationSetBy = Automatic
 
 	column order_date
-		dataType: int64
-		formatString: 0
+		dataType: dateTime
+		formatString: Long Date
 		lineageTag: b3efe853-5cba-472c-96ca-b202f12d75bc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_date
 
+		variation Variation
+			isDefault
+			relationship: 78c78668-dbdf-45c0-8524-27da42b875c5
+			defaultHierarchy: LocalDateTable_793ca1bf-aed4-4761-894f-4c0839ad8cc4.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column customer_id
 		dataType: string
@@ -111,9 +118,12 @@ table facts_sales
 				    #"Promoted Headers" = Table.PromoteHeaders(FactSales_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"OrderStatus", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountRate", type number}, {"GrossSalesKES", type number}, {"NetSalesKES", type number}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"OrderLineID", "orderline_id"}, {"OrderID", "order_id"}, {"OrderDate", "order_date"}, {"CustomerID", "customer_id"}, {"ProductID", "product_id"}, {"StoreID", "store_id"}, {"Channel", "channel"}, {"OrderStatus", "order_status"}, {"PaymentMethod", "payment_method"}, {"Quantity", "quantity"}, {"UnitPrice", "unit_price"}, {"DiscountRate", "discount_rate"}, {"GrossSalesKES", "grosssaleskes"}, {"NetSalesKES", "net_saleskes"}}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"order_status", "payment_method", "channel"})
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"order_status", "payment_method", "channel"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"order_date", Int64.Type}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type1",{{"order_date", Order.Descending}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Sorted Rows",{{"order_date", type date}})
 				in
-				    #"Removed Columns"
+				    #"Changed Type2"
 
 	changedProperty = IsHidden
 

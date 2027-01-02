@@ -42,13 +42,20 @@ table dim_customers
 		annotation SummarizationSetBy = Automatic
 
 	column join_date
-		dataType: int64
-		formatString: 0
+		dataType: dateTime
+		formatString: Long Date
 		lineageTag: 3526c225-592c-4bf2-90eb-0f31c79648e3
 		summarizeBy: none
 		sourceColumn: join_date
 
+		variation Variation
+			isDefault
+			relationship: db1125ec-b701-4fd2-bdc9-48fbb6fea009
+			defaultHierarchy: LocalDateTable_eb68cb58-602d-4519-a33e-79415ee4d3bb.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition dim_customers = m
 		mode: import
@@ -59,9 +66,10 @@ table dim_customers
 				    Customers_Sheet = Source{[Item="Customers",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"CustomerName", type text}, {"Region", type text}, {"Town", type text}, {"Segment", type text}, {"JoinDate", Int64.Type}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"CustomerID", "customer_id"}, {"CustomerName", "customer_name"}, {"Region", "region"}, {"Town", "town"}, {"Segment", "segment"}, {"JoinDate", "join_date"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"CustomerID", "customer_id"}, {"CustomerName", "customer_name"}, {"Region", "region"}, {"Town", "town"}, {"Segment", "segment"}, {"JoinDate", "join_date"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"join_date", type date}})
 				in
-				    #"Renamed Columns"
+				    #"Changed Type1"
 
 	annotation PBI_NavigationStepName = Navigation
 

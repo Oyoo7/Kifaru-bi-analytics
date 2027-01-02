@@ -25,18 +25,21 @@ queryGroup 04_support
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["dim_stores","dim_customers","dim_orders","dim_products","fact_returns","DATA_DICTIONARY (2)","START_HERE (2)","fact_target","facts_sales","PRACTICE_TASKS (2)"]
+annotation PBI_QueryOrder = ["dim_stores","dim_customers","dim_orders","dim_products","fact_returns","DATA_DICTIONARY (2)","fact_target","facts_sales"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table dim_customers
 ref table dim_products
-ref table fact_returns
-ref table 'START_HERE (2)'
 ref table fact_target
 ref table dim_stores
 ref table facts_sales
 ref table dim_orders
+ref table DateTableTemplate_fea34c71-25db-41bb-8dd5-767798a803f4
+ref table LocalDateTable_eb68cb58-602d-4519-a33e-79415ee4d3bb
+ref table LocalDateTable_e75b5354-6ad6-4a94-943f-b86d56c8aec4
+ref table LocalDateTable_793ca1bf-aed4-4761-894f-4c0839ad8cc4
+ref table _measure
 
 ref cultureInfo en-US
 

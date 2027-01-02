@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6032eb6bc7ab7250cbd6",
+  "position": {
+    "x": 1214.7336732104548,
+    "y": 297.64008396964175,
+    "z": 4,
+    "height": 720.00553645989521,
+    "width": 705.26632678954525
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measure"
+                    }
+                  },
+                  "Property": "total_customers"
+                }
+              },
+              "queryRef": "_measure.total_customers",
+              "nativeQueryRef": "total_customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measure"
+                    }
+                  },
+                  "Property": "sales_target"
+                }
+              },
+              "queryRef": "_measure.sales_target",
+              "nativeQueryRef": "sales_target"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measure"
+                    }
+                  },
+                  "Property": "total_gross_sale"
+                }
+              },
+              "queryRef": "_measure.total_gross_sale",
+              "nativeQueryRef": "total_gross_sale"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ad68a2f849e78ea74099",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measure"
+              }
+            },
+            "Property": "total_customers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b750e44689761dbe978d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measure"
+              }
+            },
+            "Property": "sales_target"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f2177b71d046158dd2d6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measure"
+              }
+            },
+            "Property": "total_gross_sale"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

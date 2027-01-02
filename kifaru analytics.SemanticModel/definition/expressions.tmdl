@@ -12,15 +12,18 @@ expression 'DATA_DICTIONARY (2)' =
 
 	annotation PBI_ResultType = Table
 
-expression 'PRACTICE_TASKS (2)' =
+expression fact_returns =
 		let
 		    Source = Excel.Workbook(File.Contents("D:\powerbi\kifaru_bi_analytics\Kifaru-bi-analytics\Kifaru_Retail_Large_PowerBI_Training_Dataset.xlsx"), null, true),
-		    PRACTICE_TASKS_Sheet = Source{[Item="PRACTICE_TASKS",Kind="Sheet"]}[Data],
-		    #"Changed Type" = Table.TransformColumnTypes(PRACTICE_TASKS_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}})
+		    Returns_Sheet = Source{[Item="Returns",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Returns_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReturnID", type text}, {"OrderLineID", type text}, {"ReturnDate", Int64.Type}, {"ReturnedQuantity", Int64.Type}, {"RefundAmountKES", type number}, {"ReturnReason", type text}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"ReturnID", "return_id"}, {"OrderLineID", "orderline_id"}, {"ReturnDate", "return_date"}, {"ReturnedQuantity", "returned_quantity"}, {"RefundAmountKES", "refund_amountkes"}, {"ReturnReason", "return_reason"}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each true)
 		in
-		    #"Changed Type"
-	lineageTag: 9c874005-8ecd-4dc6-afc5-5f2464695a94
-	queryGroup: 04_support
+		    #"Filtered Rows"
+	lineageTag: 6ad43f31-d159-42a2-bf38-dcf6d60a433a
+	queryGroup: 02_facts
 
 	annotation PBI_NavigationStepName = Navigation
 

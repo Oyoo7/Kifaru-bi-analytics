@@ -18,3 +18,18 @@ relationship 51c81836-55b8-48b0-4512-fb8f65ba3244
 	fromColumn: facts_sales.order_id
 	toColumn: dim_orders.order_id
 
+relationship db1125ec-b701-4fd2-bdc9-48fbb6fea009
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.join_date
+	toColumn: LocalDateTable_eb68cb58-602d-4519-a33e-79415ee4d3bb.Date
+
+relationship 90c45f1f-53a3-4400-86e1-caf99057f784
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_target.month_start
+	toColumn: LocalDateTable_e75b5354-6ad6-4a94-943f-b86d56c8aec4.Date
+
+relationship 78c78668-dbdf-45c0-8524-27da42b875c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: facts_sales.order_date
+	toColumn: LocalDateTable_793ca1bf-aed4-4761-894f-4c0839ad8cc4.Date
+
